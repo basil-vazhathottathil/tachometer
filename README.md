@@ -35,7 +35,7 @@ When the real OBD reader is available, this file can be replaced or extended wit
 ## 🔧 Running the Server (using uv)
 
 ### Install dependencies:
-```sh
+````sh
 uv pip install fastapi "uvicorn[standard]" websockets python-obd
 
 ## 🛠 Switching From Simulator to Real OBD-II Reader
@@ -53,7 +53,7 @@ self.rpm = self.connection.query(obd.commands.RPM).value
 
 # Read vehicle speed
 self.speed = self.connection.query(obd.commands.SPEED).value
-```
+````
 
 ## 🛠 Switching From Simulator to Real OBD-II Reader
 
@@ -81,3 +81,4 @@ self.rpm = self.connection.query(obd.commands.RPM).value
 
 # Read vehicle speed
 self.speed = self.connection.query(obd.commands.SPEED).value
+
