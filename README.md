@@ -53,3 +53,31 @@ self.rpm = self.connection.query(obd.commands.RPM).value
 
 # Read vehicle speed
 self.speed = self.connection.query(obd.commands.SPEED).value
+```
+
+## 🛠 Switching From Simulator to Real OBD-II Reader
+
+The project includes a simulation file (`obd_sim.py`) which generates random RPM and speed values.  
+This allows the backend to run **even when the physical OBD-II device is not connected**.  
+Once you have the actual OBD-II reader (like an ELM327 Bluetooth/WiFi dongle), you can switch from simulated data to real engine data with a small code change.
+
+### How It Works
+- The simulator continuously updates `self.rpm` and `self.speed` using random values.
+- When switching to a real OBD device, these random updates are replaced by actual OBD-II queries.
+- FastAPI continues to expose the same endpoints (`/rpm`, `/speed`, `/ws/live`), so **no other part of the system changes**.
+
+### Replace Simulator with Real OBD-II Commands
+
+To enable real OBD-II reads, edit `obd_sim.py` and replace the simulated values with the following:
+
+```python
+import obd
+
+# Connect to your OBD-II device (update COM port as needed)
+self.connection = obd.OBD("COM3", baudrate=9600, fast=False)
+
+# Read RPM
+self.rpm = self.connection.query(obd.commands.RPM).value
+
+# Read vehicle speed
+self.speed = self.connection.query(obd.commands.SPEED).value
